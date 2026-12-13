@@ -8,8 +8,20 @@ title: N-Card & Clones
 
 ---
 
+### Check and back up an N-Card with nrioTool
+
+Use nrioTool to check the cart, back up its boot data, or find out why it won't boot. On a modded DSi, you can run it from the console's SD card, including when the N-Card's filesystem won't mount.
+
+1. Download `nrioTool.zip` from the [nrioTool 2.1 release](https://github.com/ApacheThunder/nrioTool/releases/tag/2.1).
+1. Copy `nrioTool.nds` and the included `nrioFiles` folder to the root of the DSi SD card. Keep any existing backups in that folder.
+1. With the N-Card inserted, start `nrioTool.nds` from Unlaunch. Open **Utility Menu → Check Cart** for a read-only check of the cart and its filesystem.
+
+Back up the cart's boot data and any files you want to keep before changing firmware or formatting. Use the [backup guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/diagnose-and-back-up.md), [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/recover-a-bricked-cart.md), or [uDisk and XuluMenu setup guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/update-and-format.md) for your task.
+
+The [N-Card firmware archive](https://archive.flashcarts.net/N-Card/) carries the stock package used below. The [Fire Card archive](https://github.com/m4x10187/fire-card-archive) collects older firmware and utilities for related clones. Check your cart model and boot layout before using archived firmware.
+
 !!! note
-    Usage of this guide requires you to have a Slot 2 USB reader for your N-Card and a Nintendo DS or DS Lite system or a modded Nintendo DSi/3DS with GodMode9i.
+    For stock setup, use a DS or DS Lite with a Slot-2 USB writer, or a modded DSi or 3DS with GodMode9i.
 
 ### Setup Guide:
 

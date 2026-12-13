@@ -14,7 +14,8 @@ Use nrioTool to check the cart, back up its boot data, or find out why it won't 
 
 1. Download `nrioTool.zip` from the [nrioTool 2.1 release](https://github.com/ApacheThunder/nrioTool/releases/tag/2.1).
 1. Copy `nrioTool.nds` and the included `nrioFiles` folder to the root of the DSi SD card. Keep any existing backups in that folder.
-1. With the N-Card inserted, start `nrioTool.nds` from Unlaunch. Open **Utility Menu → Check Cart** for a read-only check of the cart and its filesystem.
+1. With the N-Card inserted, launch `nrioTool.nds` from the SD card in DSi mode. Use a launcher that provides SD access, such as Gloam, AKMenu-Next, TWiLight Menu++, or Unlaunch.
+1. Open **Utility Menu → Check Cart** for a read-only check of the cart and its filesystem.
 
 Back up the cart's boot data and any files you want to keep before changing firmware or formatting. Use the [backup guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/diagnose-and-back-up.md), [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/recover-a-bricked-cart.md), or [uDisk and XuluMenu setup guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/update-and-format.md) for your task.
 

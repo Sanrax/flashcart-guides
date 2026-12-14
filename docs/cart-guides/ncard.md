@@ -71,9 +71,9 @@ The N-Card stores ROMs (`.nds` files) and saves inside the cartridge. On a modde
 
         **Only missing `xmenu.dat` or `DSYSTEM`?** In nrioTool, choose **Utility Menu → Advanced NAND tools → uDisk setup → Set up stock XMenu**. You can skip the update.
 
-    ??? info "Use GodMode9i instead of nrioTool’s File Browser (optional)"
+    ??? info "Set up GodMode9i and restore the original XMenu (optional)"
 
-        For most transfers, use **File Browser** in nrioTool. If you prefer a separate app, use the [latest GodMode9i release](https://github.com/DS-Homebrew/GodMode9i/releases/latest).
+        Already have GodMode9i and a working ROM browser? Go straight to **Transferring ROMs → GodMode9i**.
 
         In GodMode9i’s drive list, **[sd:]** is your console’s SD card and **[fat:]** is the N-Card.
 
@@ -82,7 +82,7 @@ The N-Card stores ROMs (`.nds` files) and saves inside the cartridge. On a modde
         1. If your cart needs a ROM browser, download the [N-Card uDisk 1.45 package](https://archive.flashcarts.net/N-Card/N-Card_FW_2.55_v27.zip). Extract the ZIP and put `xmenu.dat` and `autorun1.nds` in the `NCard` folder.
         1. Eject the SD card, return it to the console and insert the N-Card. Start GodMode9i.
 
-        **If the cart already opens a ROM list**, skip to **Copy your first ROM**.
+        If your cart already opens a ROM list, skip the remaining steps and go to **Transferring ROMs → GodMode9i**.
 
         **Set up the ROM browser**
 
@@ -92,11 +92,7 @@ The N-Card stores ROMs (`.nds` files) and saves inside the cartridge. On a modde
         1. Restart the console and start the N-Card. If you see **Need udisk version 1.45!**, repeat the copy steps for `autorun1.nds` and start the cart again. Once the updater opens, follow its prompts and keep the console powered on until it finishes.
         1. If you copied the updater, reopen GodMode9i and go to **[fat:]**. Highlight `autorun1.nds` and press **X** to delete it. Keep `xmenu.dat` so the ROM browser can start.
 
-        **Copy your first ROM**
-
-        1. In GodMode9i, open **[sd:] → NCard**. Highlight your ROM, press **L** to mark it, then press **Y** to copy.
-        1. Press **B** twice. Open **[fat:]**, press **Y** and choose **Copy Files**.
-        1. Wait for the copy to finish. Restart the console, start the N-Card and press **A** on your ROM.
+        To add ROMs, follow **Transferring ROMs → GodMode9i**.
 
     Once your cart is ready, use **Transferring ROMs** to add files. Choose **XuluMenu** or **HBMenu Deluxe** to launch ROMs from the cart.
 
@@ -175,6 +171,18 @@ The N-Card stores ROMs (`.nds` files) and saves inside the cartridge. On a modde
         1. Open **File Browser** from the main menu. On **SD Card**, highlight your ROM, press **X** and choose **Copy**.
         1. Press **L** or **R** to switch to **N-Card**. Press **X**, choose **Paste here** and confirm with **A**.
         1. Wait for the copy to finish, then press **Y** to return to the main menu.
+
+    ??? info "GodMode9i — DSi, DSi XL, 3DS or 2DS"
+
+        Already have GodMode9i on your console? The standard version has supported the N-Card since [v3.7.0](https://github.com/DS-Homebrew/GodMode9i/releases/tag/v3.7.0). You can copy ROMs directly without installing nrioTool.
+
+        1. Copy your `.nds` files to the console’s SD card. If they’re already there, skip this step.
+        1. With the console off, insert the SD card and N-Card. Turn it on and open GodMode9i.
+        1. Open **[sd:]** (the console’s SD card) and find your ROMs. Press **L** to mark each file you want to copy, then press **Y** to copy the selection.
+        1. Press **B** until you reach the drive list. Open **[fat:]** (the N-Card) and choose the folder where you want the ROMs.
+        1. Press **Y**, choose **Copy Files** and wait for the transfer to finish. Check that the files appear on the N-Card before powering off.
+
+        If **[fat:]** is missing, check that you’re using the [latest GodMode9i release](https://github.com/DS-Homebrew/GodMode9i/releases/latest) and launched it from the console’s SD card or HOME Menu.
 
     ??? info "DS or DS Lite — nrioTool with a Slot-2 USB writer"
 

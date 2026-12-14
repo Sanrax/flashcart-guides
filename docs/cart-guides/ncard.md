@@ -21,45 +21,60 @@ An N-Card stores games and saves inside the cartridge. To add a game, you’ll c
 
     **Put nrioTool on your SD card**
 
-    1. On your computer, download [nrioTool.zip (version 2.1)](https://github.com/ApacheThunder/nrioTool/releases/download/2.1/nrioTool.zip) and extract the ZIP file.
-    1. Open your DSi SD card on your computer. Copy `nrioTool.nds` and the `nrioFiles` folder directly onto the card. The **root** means the top level of the card, outside any folder. Keep any existing backups in `nrioFiles`.
-    1. Copy one `.nds` game or homebrew app to the SD card as well. You’ll use it to test the cart.
+    [nrioTool 2.2](https://github.com/ApacheThunder/nrioTool/releases/tag/2.2) includes XuluMenu, a menu that lets you play DS and compatible DSi-enhanced games from your N-Card. You can try it from your DSi SD card before deciding whether to install anything on the cartridge.
+
+    1. On your computer, download [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/download/2.2/nrioTool.zip) and extract it.
+    1. Copy `nrioTool.nds` and the `nrioFiles` folder to the **root** of your DSi SD card. That’s the top level you see when you open the card on your computer. Keep any existing backups in `nrioFiles`.
+    1. If the N-Card already has a game on it, you can use that for testing. Otherwise, copy one `.nds` game file to the SD card too.
     1. Eject the SD card and put it back in your DSi. Insert the N-Card and launch `nrioTool.nds` like any other homebrew app. Make sure it runs in **DSi mode** with SD card access.
 
     **Check your N-Card**
 
-    Open **Utility Menu → Check Cart**. Use **Left** and **Right** to look through the results.
+    Open **Utility Menu → Check Cart**. Use **Left** and **Right** to look through the results, then press **B** to go back.
 
-    - **Already see a game list when you start the cart?** Skip to **Copy your first game** below.
-    - **Missing `xmenu.dat` or `DSYSTEM`?** These are the files for XMenu, the cart’s game list. If nrioTool can read the cart, open **Utility Menu → Advanced NAND tools → uDisk setup → Set up stock XMenu**. nrioTool includes the files you need.
-    - **Can’t read the cart?** Stop here and open the troubleshooting section below. Formatting erases your games and saves.
+    - **The cart is readable.** If it already has a game on it, skip to **Play a game**. Otherwise, follow the copy steps below.
+    - **Only `xmenu.dat` or `DSYSTEM` is missing.** These files belong to XMenu, the original game menu. You can still use the included XuluMenu. To restore the original menu, choose **Utility Menu → Advanced NAND tools → uDisk setup → Set up stock XMenu**.
+    - **The cart can’t be read.** Stop here and open the troubleshooting section below. Formatting erases your games and saves.
 
     **Copy your first game**
 
-    1. Return to nrioTool’s main menu and open **File Browser**. You’ll see two places to browse. **SD Card** is the card in your DSi. **N-Card** is the cartridge.
-    1. Select **SD Card** and highlight the `.nds` file you copied earlier. Press **X** and choose **Copy**.
+    1. From nrioTool’s main menu, open **File Browser**. **SD Card** is the card in your DSi. **N-Card** is the cartridge.
+    1. On **SD Card**, highlight your `.nds` file. Press **X** and choose **Copy**.
     1. Press **L** or **R** to switch to **N-Card**. Press **X**, choose **Paste here**, then press **A** to confirm.
-    1. Wait for the copy to finish. Power off, turn the DSi back on and start the N-Card. Highlight your game in XMenu and press **A**.
+    1. Wait for the copy to finish. Check that your file appears on the N-Card, then press **Y** to leave File Browser.
+
+    **Play a game**
+
+    1. Open **Utility Menu → Open XuluMenu file browser**. You should see the games on your N-Card.
+    1. Highlight a game and press **A**. Once it starts, save using the game’s own menu. Wait for saving to finish before turning off your DSi.
+    1. The next time you start `nrioTool.nds`, hold **B** to open XuluMenu directly. This also gives XuluMenu a chance to write your latest progress to a save file. Open the game again to check your progress.
+
+    ??? info "How do I back up my latest save?"
+
+        The N-Card keeps your most recent save in temporary, battery-backed memory until a game menu writes it to a file. While it’s waiting, nrioTool calls it a **pending save**.
+
+        1. After playing, start nrioTool normally. Leave **B** released so you reach the main menu.
+        1. Open **File Browser**, switch to **N-Card**, press **X** and choose **Copy pending save**.
+        1. Switch to **SD Card**. Open the folder where you want your backup, press **X**, choose **Paste here** and confirm with **A**.
+
+        If nrioTool says there’s no pending save, check the game’s folder on the N-Card. You can copy an existing save file to SD using the same steps as for a game, with the drives reversed. If nrioTool reports a blank save, keep your earlier backup.
+
+        **Which file should I copy?** For example, `Game.nds` uses `Game.SAV` in DS mode. When you first play a compatible DSi-enhanced game in DSi mode, XuluMenu copies the existing DS save into `Game.dsi.SAV`. After that, each file keeps its own progress. Back up both if you play in both modes.
+
+    ??? info "Optional: Start XuluMenu directly from the cartridge"
+
+        This installs the **DS version** of XuluMenu on the N-Card. For DSi-enhanced features, keep launching XuluMenu from nrioTool on the DSi SD card.
+
+        1. Copy your games and saves to SD. Then open **Utility Menu → Advanced NAND tools → Dump block 0** to [back up the part of the cart that starts it](https://github.com/ApacheThunder/nrioTool/blob/2.2/docs/diagnose-and-back-up.md).
+        1. In **Advanced NAND tools**, open **uDisk setup → Install retail XuluMenu**. nrioTool includes the installer file.
+        1. Review the changes on screen. To confirm, hold **L + R** and press **A**. Keep the console powered on until verification finishes.
+        1. Power off. The next time you start the N-Card, hold **B** to open the browser.
 
     ??? warning "nrioTool freezes or can’t read the cart"
 
         Power off and reinsert the N-Card. Hold **L** while launching nrioTool from the SD card to open recovery. Run **Check Cart** again.
 
-        If you can still browse the N-Card, copy your games and `.SAV` files to the SD card using the steps above with the drives reversed. Before changing firmware, use **Utility Menu → Advanced NAND tools → Dump block 0** to back up the part of the cart that starts it. Games and saves need their own backup.
-
-        Follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/recover-a-bricked-cart.md) if the cart won’t start. For a new or empty cart that needs formatting, follow the [setup and formatting guide](https://github.com/ApacheThunder/nrioTool/blob/2.1/docs/update-and-format.md).
-
-    ??? info "Optional: XuluMenu and save backups in newer builds"
-
-        The [development version of nrioTool](https://github.com/ApacheThunder/nrioTool/tree/main) adds these features after version 2.1. You can finish the steps above using the 2.1 download.
-
-        **Try XuluMenu from the SD card.** Open **Utility Menu → Open XuluMenu file browser**. Choose a DS or DSi-enhanced game on the N-Card and press **A**. This lets you try the menu before installing it on the cart.
-
-        **Keep your progress.** The N-Card temporarily stores your latest save in battery-backed memory. Open XuluMenu again after playing so it can write the save to a file. DS games use `.SAV`. DSi-enhanced games use `.dsi.SAV`, starting with a copy of your DS save the first time you play in DSi mode.
-
-        **Copy a pending save.** If you want to back up that temporary save before reopening a game menu, launch nrioTool and open **File Browser**. Switch to **N-Card**, press **X** and choose **Copy pending save**. Switch to **SD Card**, press **X** and choose **Paste here**.
-
-        **Install XuluMenu on the cart.** After [backing up the cart](https://github.com/ApacheThunder/nrioTool/blob/main/docs/diagnose-and-back-up.md), open **Utility Menu → Advanced NAND tools → uDisk setup → Install retail XuluMenu**. This installs the DS version. Review the changes and wait for verification to finish before powering off. Hold **B** when starting the cart to open the browser.
+        If you can still browse the N-Card, copy your games and saves to the SD card first. Follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/2.2/docs/recover-a-bricked-cart.md) if the cart won’t start. For a new or empty cart that needs formatting, follow the [setup and formatting guide](https://github.com/ApacheThunder/nrioTool/blob/2.2/docs/update-and-format.md).
 
 === "Slot-2 USB writer"
 

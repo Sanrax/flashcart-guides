@@ -26,7 +26,7 @@ An N-Card stores games and saves inside the cartridge. To add a game, you’ll c
     1. On your computer, download [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/download/2.2/nrioTool.zip) and extract it.
     1. Copy `nrioTool.nds` and the `nrioFiles` folder to the **root** of your DSi SD card. That’s the top level you see when you open the card on your computer. Keep any existing backups in `nrioFiles`.
     1. If the N-Card already has a game on it, you can use that for testing. Otherwise, copy one `.nds` game file to the SD card too.
-    1. Eject the SD card and put it back in your DSi. Insert the N-Card and launch `nrioTool.nds` like any other homebrew app. Make sure it runs in **DSi mode** with SD card access.
+    1. Eject the SD card and put it back in your DSi. Insert the N-Card and launch `nrioTool.nds` like any other homebrew app.
 
     **Check your N-Card**
 

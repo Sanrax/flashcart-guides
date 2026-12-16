@@ -5,257 +5,263 @@ title: N-Card & Clones
 ![N-Card cartridge](../images/ncard.png){ align=right width="115"}
 # N-Card & Clones
 
-The N-Card stores ROMs (`.nds` files) and saves inside the cartridge. On a modded DSi, DSi XL, 3DS or 2DS, start with nrioTool. To use a DS or DS Lite with a USB writer, go to Transferring ROMs.
+Your ROMs and saves go on the N-Card itself. If you have a modded DSi, DSi XL, 3DS or 2DS, you can use nrioTool to copy files between the cart and your console’s SD card.
 
-!!! tip "Check your uDisk version first"
-
-    uDisk starts the N-Card. If your version is lower than 1.45, we recommend updating supported carts before using XuluMenu. Older versions can cause it to freeze. If you have 1.45, skip the update.
-
-!!! warning "Before updating uDisk or installing XuluMenu"
-
-    Back up your ROMs and saves before changing the cart’s software. Plug in your console and leave the cart inserted until the update or installation finishes. Interrupting it can stop the cart from starting.
-
-    **Formatting erases all ROMs and saves.** If your cart starts and you can browse your files, you don’t need to format it after updating.
+Already have a working menu and just want to add ROMs? Go to the Transferring ROMs tab. That’s also where you’ll find the USB writer instructions for the DS and DS Lite.
 
 ??? info "Is my cart covered by this guide?"
 
-    This guide also covers DS Linker, DS Fire Link, Ultra FlashPass EX, NeoFlash MK5 and Ultra N-Card. Some carts have ASNAND or ASIC printed near the pins on the back. If yours starts a single ROM every time, check the [bootleg cart conversion guide](../tutorials/ncard-conversion.md) first.
+    These steps also work for the DS Linker, DS Fire Link, Ultra FlashPass EX, NeoFlash MK5 and Ultra N-Card. Some carts have ASNAND or ASIC printed near the pins on the back.
+
+    If your cart always boots straight into the same ROM, check the [bootleg cart conversion guide](../tutorials/ncard-conversion.md) first.
+
+!!! tip "Check your uDisk version"
+
+    uDisk is the software that starts your N-Card. If your version is lower than 1.45, we recommend updating it before using XuluMenu. Older versions can cause XuluMenu to freeze. If you’re already on 1.45, skip the update.
+
+!!! warning "Before updating uDisk or installing XuluMenu"
+
+    Back up your ROMs and saves, then plug in your console. Turning it off or removing the cart during the install can leave the cart unable to boot.
+
+    **Formatting erases all ROMs and saves.** If your cart boots and you can browse your files, there’s no need to format it after an update.
 
 ### Setup guide
 
 === "nrioTool"
 
-    Set up your N-Card, check its version and back up your files here. nrioTool includes the uDisk 1.45 updater and XuluMenu.
+    nrioTool comes with XuluMenu and the uDisk 1.45 updater. Pick your console below, then open “Check your cart”.
 
     ???+ info "DSi or DSi XL — launch nrioTool from the SD card"
 
         1. Download [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/latest/download/nrioTool.zip) and extract it on your computer.
-        1. Copy `nrioTool.nds` and the `nrioFiles` folder to the top level of your console’s SD card. Keep any backups already in `nrioFiles`.
-        1. If you want to add a ROM, copy its `.nds` file to the SD card too.
-        1. With the console off, insert the SD card and N-Card.
-        1. Launch `nrioTool.nds` like any other homebrew app. Continue with “Check your cart” below.
+        1. Copy `nrioTool.nds` and the `nrioFiles` folder to the root of your SD card. Put them directly on the card, outside any other folder. Keep any backups already in `nrioFiles`.
+        1. If you have a ROM you’d like to try, copy the `.nds` file to the SD card too.
+        1. With the DSi off, insert the SD card and N-Card.
+        1. Turn on your DSi and launch `nrioTool.nds` like any other homebrew app.
 
     ??? info "3DS or 2DS — launch nrioTool from the HOME Menu"
 
-        You’ll need FBI on your modded console.
-
-        1. Download [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/latest/download/nrioTool.zip) and extract it.
-        1. Copy `nrioTool.cia` and the `nrioFiles` folder to the top level of the console’s SD card. Keep existing backups.
+        1. Download [nrioTool.zip](https://github.com/ApacheThunder/nrioTool/releases/latest/download/nrioTool.zip) and extract it on your computer.
+        1. Copy `nrioTool.cia` and the `nrioFiles` folder to the root of your SD card, outside any other folder. Keep any backups already in `nrioFiles`.
         1. With the console off, insert the SD card and N-Card. Turn it on and open FBI.
-        1. Choose `SD` → `nrioTool.cia` → `Install CIA`. Press `A` to confirm and wait for installation to finish.
-        1. Return to the HOME Menu, unwrap the icon if prompted and open nrioTool. Continue with “Check your cart” below.
+        1. Choose `SD` → `nrioTool.cia` → `Install CIA`. Press `A` to confirm.
+        1. Once the install finishes, return to the HOME Menu. Unwrap the new icon if prompted, then open nrioTool.
 
     ??? info "Check your cart"
 
-        1. Open `Utility Menu` → `Check Cart`. Use `Left` and `Right` to see the results, then press `B` to go back. If the cart can’t be read, stop and see the Troubleshooting tab.
-        1. If `Check Cart` shows a uDisk version lower than 1.45, open “Update uDisk to 1.45” below before continuing. If nrioTool can’t identify the version or says the update is unsupported, stop and [check compatibility](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md).
+        Open `Utility Menu` → `Check Cart`. Use `Left` and `Right` to look through the results. Press `B` to go back.
+
+        - If you see uDisk 1.45, you’re ready to copy ROMs or try XuluMenu.
+        - If the version is lower than 1.45, back up your files and follow “Update uDisk to 1.45” below.
+        - If nrioTool can’t identify the version or says it can’t update your cart, [check which carts are supported](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md) before going any further.
+        - If nrioTool can’t read the cart at all, see the Troubleshooting tab.
 
     ??? info "Back up ROMs and saves"
 
-        1. From nrioTool’s main menu, open `File Browser`. Press `L` or `R` to switch to N-Card.
-        1. Press `X` and choose `Copy pending save` if you have one. Otherwise, highlight a file and choose `X` → `Copy`.
-        1. Switch to `SD Card` with `L` or `R`. Choose `X` → `Paste here` and confirm with `A`.
-        1. Repeat for the ROMs and saves you want to keep, including both `.SAV` and `.dsi.SAV` files. Check the copies on the SD card before continuing. Press `Y` to leave the browser.
+        1. Open `File Browser` from nrioTool’s main menu. Press `L` or `R` to switch to `N-Card`.
+        1. Highlight a file, press `X` and choose `Copy`. If you have a pending save, use `Copy pending save` for that one.
+        1. Press `L` or `R` to switch to `SD Card`. Open the folder where you want the backup, press `X` and choose `Paste here`. Confirm with `A`.
+        1. Repeat for the other files you want to keep. If you see both `.SAV` and `.dsi.SAV` files, back up both.
+        1. Check that the copies are on your SD card, then press `Y` to exit.
 
     ??? warning "Update uDisk to 1.45"
 
-        Use this option if your uDisk version is lower than 1.45 or you want to return to the original software. Installing stock uDisk replaces XuluMenu on the cart. If XuluMenu is already installed and working, skip this step.
+        Installing stock uDisk replaces XuluMenu on the cart. If you already have XuluMenu installed, skip this unless you want to go back to the original software.
 
-        1. In nrioTool, open `Utility Menu` → `Check Cart`. If the cart can’t be read, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md).
+        1. Run `Utility Menu` → `Check Cart`. If nrioTool can’t read the cart, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md).
         1. Back up your ROMs and saves using the steps above.
-        1. Open `Utility Menu` → `Advanced NAND tools` → `Dump block 0` to back up the part of the cart that starts it.
-        1. In `Advanced NAND tools`, choose `uDisk setup` → `Install stock uDisk 1.45`. If you see `No upgrade needed`, you’re done.
-        1. Review the changes. When prompted, hold `L + R` and press `A`. Keep the console on until verification finishes.
-        1. Power off, restart nrioTool and run `Check Cart` again. Look for uDisk 1.45. Start the N-Card normally and check that you can browse your files before installing XuluMenu.
+        1. Go to `Utility Menu` → `Advanced NAND tools` → `Dump block 0`. This backs up the part of the cart that starts it.
+        1. From `Advanced NAND tools`, select `uDisk setup` → `Install stock uDisk 1.45`. If you see `No upgrade needed`, you’re done.
+        1. Check what nrioTool plans to change. When prompted, hold `L + R` and press `A`. Wait for verification to finish before turning off the console.
+        1. Restart nrioTool and run `Check Cart` again. Look for uDisk 1.45. Before installing XuluMenu, boot the N-Card normally and make sure you can browse your files.
 
     ??? info "Restore missing XMenu files"
 
-        If only `xmenu.dat` or `DSYSTEM` is missing, open nrioTool and choose `Utility Menu` → `Advanced NAND tools` → `uDisk setup` → `Set up stock XMenu`. You can skip the update.
+        If all you’re missing is `xmenu.dat` or the `DSYSTEM` folder, you can put them back without updating uDisk or formatting the cart.
 
-    ??? info "Set up GodMode9i and restore the original XMenu (optional)"
+        In nrioTool, choose `Utility Menu` → `Advanced NAND tools` → `uDisk setup` → `Set up stock XMenu`.
 
-        Already have GodMode9i and a working ROM browser? Go straight to `Transferring ROMs` → `GodMode9i`.
+    ??? info "Set up GodMode9i and restore the original XMenu"
 
-        In GodMode9i’s drive list, `[sd:]` is your console’s SD card and `[fat:]` is the N-Card.
+        If you already have GodMode9i and your cart opens a ROM list, go straight to `Transferring ROMs` → `GodMode9i`.
 
-        1. On a modded 3DS or 2DS, install GodMode9i through Universal-Updater. On a modded DSi, download [GodMode9i.dsi](https://github.com/DS-Homebrew/GodMode9i/releases/latest/download/GodMode9i.dsi) and put it on the DSi SD card.
-        1. On your computer, create a folder called `NCard` on the console’s SD card. Put a ROM or homebrew app (`.nds`) in it.
-        1. If your cart needs a ROM browser, download the [N-Card uDisk 1.45 package](https://archive.flashcarts.net/N-Card/N-Card_FW_2.55_v27.zip). Extract the ZIP and put `xmenu.dat` and `autorun1.nds` in the `NCard` folder.
-        1. Eject the SD card, return it to the console and insert the N-Card. Start GodMode9i.
+        1. On a modded 3DS or 2DS, install GodMode9i through Universal-Updater. On a modded DSi or DSi XL, copy [GodMode9i.dsi](https://github.com/DS-Homebrew/GodMode9i/releases/latest/download/GodMode9i.dsi) to your SD card.
+        1. Create a folder called `NCard` on the SD card. You can put your ROMs and homebrew `.nds` files here too.
+        1. If you need XMenu, download the [N-Card uDisk 1.45 package](https://archive.flashcarts.net/N-Card/N-Card_FW_2.55_v27.zip) and extract it on your computer. Copy `xmenu.dat` and `autorun1.nds` to the `NCard` folder.
+        1. Eject the SD card, put it back in the console and insert the N-Card. Open GodMode9i.
 
-        If your cart already opens a ROM list, skip the remaining steps and go to `Transferring ROMs` → `GodMode9i`.
+        If your cart already has a working menu, you can skip the rest of this section.
 
-        **Set up the ROM browser**
+        1. Open `[sd:]` → `NCard`. Highlight `xmenu.dat` and press `L` to mark it. If you’ve seen `Need udisk version 1.45!`, mark `autorun1.nds` as well.
+        1. Press `Y` to copy the marked files, then press `B` twice to get back to the drive list.
+        1. Open `[fat:]` (the N-Card), press `Y` and choose `Copy Files`. Wait for the copy to finish.
+        1. Restart the console and boot the N-Card. If you get `Need udisk version 1.45!` now, copy `autorun1.nds` the same way and boot the cart again.
+        1. If the updater starts, follow its prompts and leave the console on until it finishes. Then reopen GodMode9i, go to `[fat:]` and press `X` on `autorun1.nds` to delete it. Leave `xmenu.dat` on the cart.
 
-        1. Open `[sd:]` → `NCard`. Highlight `xmenu.dat` and press `L` to mark it. If you’ve seen `Need udisk version 1.45!`, also mark the updater, `autorun1.nds`, with `L`. If you’re unsure, try `xmenu.dat` alone first.
-        1. Press `Y` to copy the marked files. Press `B` twice to return to the drive list.
-        1. Open `[fat:]`, press `Y` and choose `Copy Files`. Wait for the copy to finish.
-        1. Restart the console and start the N-Card. If you see `Need udisk version 1.45!`, repeat the copy steps for `autorun1.nds` and start the cart again. Once the updater opens, follow its prompts and keep the console powered on until it finishes.
-        1. If you copied the updater, reopen GodMode9i and go to `[fat:]`. Highlight `autorun1.nds` and press `X` to delete it. Keep `xmenu.dat` so the ROM browser can start.
-
-        To add ROMs, follow `Transferring ROMs` → `GodMode9i`.
-
-    Once your cart is ready, use Transferring ROMs to add files. Choose XuluMenu or HBMenu Deluxe to launch ROMs from the cart.
+    Once you’ve checked your cart, head to Transferring ROMs to add files. If you already have ROMs on the cart, you can try XuluMenu or HBMenu Deluxe now.
 
 === "XuluMenu"
 
-    XuluMenu comes with nrioTool. Installing it on the N-Card is optional.
+    If you already have nrioTool, you can try XuluMenu without downloading anything else or installing it on the cart.
 
     !!! info "DSi-enhanced ROMs"
 
-        Copy the ROM to the N-Card. To use DSi features, open XuluMenu through nrioTool or launch `xulumenu.dsi` from the DSi SD card. This supports DS and compatible DSi-enhanced ROMs. Starting XuluMenu directly from the N-Card runs it in DS mode only. DSiWare is unsupported.
+        Keep your ROMs on the N-Card. For DSi features in compatible ROMs, start XuluMenu through nrioTool or open `xulumenu.dsi` from the DSi SD card. Booting XuluMenu directly from the N-Card runs it in DS mode only. DSiWare isn’t supported.
 
-    ??? info "Launch XuluMenu through nrioTool on your console"
+    ??? info "Launch XuluMenu through nrioTool"
 
-        1. Start nrioTool and select `Utility Menu` → `Open XuluMenu file browser`.
-        1. Highlight a ROM and press `A`.
-        1. Save your progress and wait for saving to finish before turning off the console.
+        1. Open nrioTool and select `Utility Menu` → `Open XuluMenu file browser`.
+        1. Choose a ROM and press `A`.
+
+        If you save your progress, wait for saving to finish before turning off the console.
 
     ??? info "Launch XuluMenu directly from the DSi SD card"
 
-        1. Download [xulumenu.zip](https://github.com/ApacheThunder/XuluMenu/releases/latest/download/xulumenu.zip) and extract it.
-        1. Copy `xulumenu.dsi` to the top level of your DSi SD card. Keep your ROMs on the N-Card.
-        1. Insert both cards and open `xulumenu.dsi` from Unlaunch. Select a ROM and press `A`.
+        1. Download [xulumenu.zip](https://github.com/ApacheThunder/XuluMenu/releases/latest/download/xulumenu.zip) and extract it on your computer.
+        1. Copy `xulumenu.dsi` to the root of your DSi SD card.
+        1. Insert the SD card and N-Card. Open `xulumenu.dsi` from Unlaunch, choose a ROM and press `A`.
 
     ??? warning "Install XuluMenu on the N-Card"
 
-        Choose this if you want to start XuluMenu directly from the cart in DS mode.
+        This lets you boot straight into XuluMenu in DS mode.
 
-        1. In nrioTool, open `Utility Menu` → `Check Cart`. If the cart can’t be read, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md).
-        1. If `Check Cart` shows a uDisk version lower than 1.45, follow `nrioTool` → `Update uDisk to 1.45` first. If you already have 1.45, continue below.
-        1. Follow the backup instructions in the nrioTool tab.
-        1. Open `Utility Menu` → `Advanced NAND tools` → `Dump block 0` to back up the part of the cart that starts it.
-        1. Choose `Advanced NAND tools` → `uDisk setup` → `Install retail XuluMenu`.
-        1. Review the changes. When prompted, hold `L + R` and press `A`. Keep the console on until verification finishes.
-        1. Power off. Turn the console back on and hold `B` while starting the N-Card to open XuluMenu. Highlight a ROM and press `A`.
+        1. In nrioTool, open `Utility Menu` → `Check Cart`. If it can’t read the cart, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md).
+        1. If your uDisk version is lower than 1.45, follow “Update uDisk to 1.45” in the nrioTool tab first.
+        1. Back up your ROMs and saves. You’ll find the steps in the nrioTool tab.
+        1. Open `Utility Menu` → `Advanced NAND tools` → `Dump block 0` to back up the cart’s startup data.
+        1. From `Advanced NAND tools`, select `uDisk setup` → `Install retail XuluMenu`.
+        1. Review the changes. When prompted, hold `L + R` and press `A`. Wait for verification to finish before turning off the console.
+        1. Turn the console back on. Hold `B` while starting the N-Card to open the file browser, then select a ROM and press `A`.
 
-    ??? info "Where is my progress when I switch modes?"
+    ??? info "Why is my progress different in DS and DSi mode?"
 
-        DS mode uses `Example.SAV`. The first time you launch a compatible ROM in DSi mode, XuluMenu copies your existing DS save to `Example.dsi.SAV`. After that, each mode keeps its own progress.
+        Each mode has its own save file. In DS mode, `Example.nds` uses `Example.SAV`. The first time you launch that ROM in DSi mode, XuluMenu copies your existing DS save to `Example.dsi.SAV`.
+
+        From then on, progress in one mode won’t carry over to the other. Back up both files if you use both modes.
 
 === "HBMenu Deluxe"
 
-    The N-Card build of HBMenu Deluxe lets you keep the cart’s existing menu.
+    You can use HBMenu Deluxe to launch ROMs from the N-Card and leave the cart’s original menu in place. The downloads below are the N-Card builds.
 
     !!! info "DSi-enhanced ROMs"
 
-        Copy the ROM to the N-Card. Start HBMenu Deluxe from your DSi SD card or the HOME Menu on a modded 3DS or 2DS. You can launch DS ROMs and use DSi features in compatible DSi-enhanced ROMs. DSiWare is unsupported.
+        Leave your ROMs on the N-Card and start Deluxe from the DSi SD card or the HOME Menu on a modded 3DS or 2DS. You can launch DS ROMs and use DSi features in compatible DSi-enhanced ROMs. DSiWare isn’t supported.
 
     ??? info "Set up HBMenu Deluxe on a DSi or DSi XL"
 
-        1. Download [HBMenuDeluxe-NCard.dsi](https://github.com/ApacheThunder/ntr-hb-menu/releases/latest/download/HBMenuDeluxe-NCard.dsi).
-        1. Copy it to the top level of the DSi SD card. Keep your ROMs on the N-Card.
-        1. Insert both cards and open `HBMenuDeluxe-NCard.dsi` from Unlaunch.
-        1. Press `L` or `R` to switch to the N-Card (`fat:/`). Highlight a ROM and press `A`.
+        1. Download [HBMenuDeluxe-NCard.dsi](https://github.com/ApacheThunder/ntr-hb-menu/releases/latest/download/HBMenuDeluxe-NCard.dsi) and copy it to the root of your SD card.
+        1. Insert the SD card and N-Card, then open `HBMenuDeluxe-NCard.dsi` from Unlaunch.
+        1. Press `L` or `R` to switch to the N-Card (`fat:/`). Select a ROM and press `A`.
 
     ??? info "Set up HBMenu Deluxe on a modded 3DS or 2DS"
 
-        You’ll need FBI on your console to install the app.
-
-        1. Download [HBMenuDeluxe-NCard.cia](https://github.com/ApacheThunder/ntr-hb-menu/releases/latest/download/HBMenuDeluxe-NCard.cia).
-        1. Copy the CIA file to the top level of your console’s SD card. Keep your ROMs on the N-Card.
+        1. Download [HBMenuDeluxe-NCard.cia](https://github.com/ApacheThunder/ntr-hb-menu/releases/latest/download/HBMenuDeluxe-NCard.cia) and copy it to the root of your SD card.
         1. With the console off, insert the SD card and N-Card. Turn it on and open FBI.
-        1. Select `SD` → `HBMenuDeluxe-NCard.cia` → `Install CIA`. Press `A` to confirm and wait for the installation to finish.
-        1. Return to the HOME Menu. Unwrap the new icon if prompted, then open HBMenu Deluxe.
-        1. Press `L` or `R` to switch to the N-Card (`fat:/`). Highlight a ROM and press `A`.
+        1. Choose `SD` → `HBMenuDeluxe-NCard.cia` → `Install CIA`. Press `A` to confirm.
+        1. Once the install finishes, return to the HOME Menu. Unwrap the new icon if prompted, then open HBMenu Deluxe.
+        1. Press `L` or `R` to switch to the N-Card (`fat:/`). Select a ROM and press `A`.
 
     ??? info "Where are my saves?"
 
-        Wait for saving to finish before turning off your console. Reopen Deluxe on your next startup so it can write your progress to a file before you switch menus.
+        Deluxe uses the same save files as XuluMenu. DS mode uses `.SAV` and DSi-enhanced mode uses `.dsi.SAV`. Back up both if you play in both modes.
 
-        Deluxe and XuluMenu use `.SAV` for DS mode and `.dsi.SAV` for DSi-enhanced mode. Back up both if you play in both modes.
+        Wait for saving to finish before turning off the console. If you’re switching menus, open Deluxe first the next time you turn the console on so it can write your latest save to the cart.
 
     ??? info "The browser or my ROM won’t open"
 
-        If another app starts automatically, hold `B` while opening Deluxe to show the browser. Check that you selected the `-NCard` build and are browsing `fat:/`. Some newer ROMs have compatibility issues. See the [release notes](https://github.com/ApacheThunder/ntr-hb-menu/releases).
+        If another app starts automatically, hold `B` while opening Deluxe to bring up the browser.
+
+        If a ROM won’t launch, check that you’re using the `-NCard` build and browsing `fat:/`. Some newer ROMs have compatibility issues. See the [release notes](https://github.com/ApacheThunder/ntr-hb-menu/releases).
 
 === "Transferring ROMs"
 
-    Choose one method based on your console and equipment.
+    Use whichever method works with the equipment you have. Your ROMs go on the N-Card as `.nds` files.
 
     ??? info "DSi, DSi XL, 3DS or 2DS — nrioTool File Browser"
 
-        1. Open `File Browser` from the main menu. On `SD Card`, highlight your ROM, press `X` and choose `Copy`.
-        1. Press `L` or `R` to switch to N-Card. Press `X`, choose `Paste here` and confirm with `A`.
-        1. Wait for the copy to finish, then press `Y` to return to the main menu.
+        1. Put your ROMs on the console’s SD card and open `File Browser` in nrioTool.
+        1. On `SD Card`, highlight a ROM, press `X` and choose `Copy`.
+        1. Press `L` or `R` to switch to `N-Card`. Press `X`, choose `Paste here` and confirm with `A`.
+        1. Once the copy finishes, press `Y` to return to the main menu.
 
     ??? info "GodMode9i — DSi, DSi XL, 3DS or 2DS"
 
-        Already have GodMode9i on your console? The standard build supports the N-Card. You can copy ROMs directly without installing nrioTool.
+        If you already use GodMode9i, you can copy ROMs straight to the N-Card without installing nrioTool.
 
-        1. Copy your `.nds` files to the console’s SD card. If they’re already there, skip this step.
+        1. Put your `.nds` files on the console’s SD card.
         1. With the console off, insert the SD card and N-Card. Turn it on and open GodMode9i.
-        1. Open `[sd:]` (the console’s SD card) and find your ROMs. Press `L` to mark each file you want to copy, then press `Y` to copy the selection.
-        1. Press `B` until you reach the drive list. Open `[fat:]` (the N-Card) and choose the folder where you want the ROMs.
-        1. Press `Y`, choose `Copy Files` and wait for the transfer to finish. Check that the files appear on the N-Card before powering off.
+        1. Open `[sd:]` and find your ROMs. Press `L` to mark each one you want to copy, then press `Y`.
+        1. Press `B` until you’re back at the drive list. Open `[fat:]` (the N-Card) and pick a folder for your ROMs.
+        1. Press `Y` and choose `Copy Files`. Check that the files are there once the transfer finishes.
 
-        If `[fat:]` is missing, start GodMode9i from the console’s SD card or HOME Menu. If the drive still doesn’t appear, update GodMode9i using the instructions in the nrioTool tab.
+        If `[fat:]` is missing, make sure you launched GodMode9i from the SD card or HOME Menu. If it still doesn’t show up, see the GodMode9i setup instructions in the nrioTool tab.
 
     ??? info "DS or DS Lite — nrioTool with a Slot-2 USB writer"
 
-        Use a DS or DS Lite. The USB writer fits into Slot-2, the wider Game Boy Advance slot at the bottom of the console. The N-Card goes in Slot-1, the DS cartridge slot.
+        You’ll need a working N-Card and a way to launch nrioTool on your DS. If you can’t run nrioTool, use the original USB uDisk menu below.
 
-        1. With the DS off, insert both the N-Card and USB writer.
-        1. Start nrioTool from your homebrew menu. When it detects the writer, select `Utility Menu` → `Mount USB drive`.
+        1. With the DS off, put the N-Card in Slot-1 and the USB writer in Slot-2 (the Game Boy Advance slot).
+        1. Launch nrioTool. Once it detects the writer, choose `Utility Menu` → `Mount USB drive`.
         1. Connect the writer to your computer. Open the new drive and copy your `.nds` files onto it.
         1. Eject the drive on your computer, then press `START` on the DS to leave USB mode.
 
-        This needs a readable cart and a way to launch nrioTool. If you can’t start nrioTool, try the original USB menu below.
+    ??? info "DS or DS Lite — original USB uDisk menu"
 
-    ??? info "Alternative — original USB uDisk menu on DS or DS Lite"
-
-        1. With the DS powered off, insert both the N-Card and the USB writer. Connect the writer to your computer with its USB cable.
-        1. Turn on the DS and select `USB uDisk` if prompted. Look for a new drive on your computer. That drive is the N-Card.
+        1. With the DS off, insert the N-Card and Slot-2 USB writer. Connect the writer to your computer with its USB cable.
+        1. Turn on the DS and choose `USB uDisk` if prompted. The N-Card should appear as a new drive on your computer.
         1. Copy any ROMs and `.SAV` files you want to keep to a folder on your computer.
 
         If the cart already opens a ROM list, skip to “Copy your first ROM”.
 
         **Set up the ROM browser**
 
-        1. Download the [N-Card uDisk 1.45 package](https://archive.flashcarts.net/N-Card/N-Card_FW_2.55_v27.zip) and extract the ZIP file.
-        1. Open the N-Card drive. Copy `xmenu.dat` directly onto the drive, outside any folder. This file provides the ROM browser.
-        1. If you’ve seen `Need udisk version 1.45!`, copy `autorun1.nds` to the same place. This file runs the updater. If you’re unsure, try `xmenu.dat` alone first. You can reconnect the writer and add the updater if that message appears.
-        1. Eject the drive, power off the DS and unplug the writer. Start the N-Card. If the updater appears, follow its prompts and keep the DS powered on until it finishes.
-        1. If you used the updater, reconnect the writer and open the N-Card drive. Delete only `autorun1.nds` so the update won’t run again. Keep `xmenu.dat`.
+        1. Download the [N-Card uDisk 1.45 package](https://archive.flashcarts.net/N-Card/N-Card_FW_2.55_v27.zip) and extract it on your computer.
+        1. Copy `xmenu.dat` to the root of the N-Card. This is the original ROM browser.
+        1. If you’ve seen `Need udisk version 1.45!`, copy `autorun1.nds` to the same place. Otherwise, try `xmenu.dat` on its own first.
+        1. Eject the drive, turn off the DS and unplug the writer. Boot the N-Card. If it asks for uDisk 1.45, reconnect the writer, copy `autorun1.nds` and boot the cart again.
+        1. If the updater starts, follow the prompts. Leave the DS on until it finishes.
+        1. If you ran the updater, reconnect the writer and delete `autorun1.nds` from the N-Card so the update won’t run again. Keep `xmenu.dat`.
 
         **Copy your first ROM**
 
-        With the N-Card drive open, copy a ROM or homebrew app (`.nds`) onto it. Eject the drive, power off and unplug the writer. Start the N-Card again. Your file should appear in the ROM list. Select it and press `A`.
+        Copy a ROM or homebrew `.nds` file to the N-Card drive. Eject the drive, turn off the DS and unplug the writer. Boot the N-Card again, select the file and press `A`.
 
 === "Troubleshooting"
 
-    If you need files from the cart, back them up before trying repairs. **Formatting erases all ROMs and saves.**
+    **Formatting erases all ROMs and saves.** If you need files from the cart, back them up before trying any repairs.
 
     ??? warning "nrioTool freezes or can’t read the cart"
 
-        Power off and reinsert the N-Card. Hold `L` while launching nrioTool from the SD card to open recovery. Run `Check Cart` again.
+        Turn off the console and reinsert the N-Card. Hold `L` while launching nrioTool from the SD card to open recovery, then run `Check Cart` again.
 
-        If you can still browse the N-Card, copy your ROMs and saves to the SD card first. Follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md) if the cart won’t start. For a new or empty cart that needs formatting, follow the [setup and formatting guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md).
+        If you can still browse the cart, copy your ROMs and saves to the SD card. If the cart won’t boot, follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md).
 
     ??? warning "nrioTool won’t start the update"
 
-        If nrioTool asks for safe mode or a DSi patch, stop and read the [safe mode guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/safe-mode.md). Some carts can be identified but can’t be updated. [Check which carts are supported](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md) before continuing. Formatting erases your ROMs and saves.
+        Some carts show up in `Check Cart` even though nrioTool can’t update them. [Check whether your cart is supported](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md) before trying again.
+
+        If nrioTool asks for safe mode or a DSi patch, stop and read the [safe mode guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/safe-mode.md).
 
     ??? info "How do I back up my latest save?"
 
-        The N-Card keeps your most recent save in temporary, battery-backed memory until a ROM browser writes it to a file. nrioTool calls this a pending save. XuluMenu launched through nrioTool checks for it automatically at startup. If you need a backup before then, follow these steps.
+        The N-Card has a small battery that keeps your latest save in memory until the menu writes it to a file. nrioTool calls this a pending save. If you use XuluMenu through nrioTool, it checks for pending saves automatically the next time it starts.
 
-        1. After playing, start nrioTool normally.
-        1. Open `File Browser`, switch to N-Card, press `X` and choose `Copy pending save`.
-        1. Switch to `SD Card`. Open the folder where you want your backup, press `X`, choose `Paste here` and confirm with `A`.
+        To back up a pending save right away, open nrioTool and leave XuluMenu closed.
 
-        If nrioTool says there’s no pending save, check the ROM’s folder on the N-Card. You can copy an existing save file to SD using the same steps as for a ROM, with the drives reversed. If nrioTool reports a blank save, keep your earlier backup.
+        1. Open `File Browser` and press `L` or `R` to switch to `N-Card`.
+        1. Press `X` and choose `Copy pending save`.
+        1. Switch to `SD Card`, open your backup folder and choose `X` → `Paste here`. Press `A` to confirm.
 
-        For example, `Example.nds` uses `Example.SAV` in DS mode. When you first launch a compatible DSi-enhanced ROM in DSi mode, XuluMenu copies the existing DS save into `Example.dsi.SAV`. After that, each file keeps its own progress. Back up both if you play in both modes.
+        No pending save? Look in the ROM’s folder on the N-Card and copy the save file to your SD card. If you play in both DS and DSi mode, keep both `.SAV` and `.dsi.SAV` files. If nrioTool reports a blank save, keep your earlier backup.
 
     ??? warning "When should I format the N-Card?"
 
-        If the cart starts and you can browse its files, skip formatting. If only `xmenu.dat` or `DSYSTEM` is missing, use “Restore missing XMenu files” in the nrioTool tab.
+        If the cart boots and you can browse your files, you can skip formatting. If all you’re missing is `xmenu.dat` or `DSYSTEM`, see “Restore missing XMenu files” in the nrioTool tab.
 
-        If you can’t read a cart that contains files you need, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md). For a new or backed-up cart, follow the [nrioTool formatting guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md).
+        If you can’t read the cart and still need files from it, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md). For a new cart or one you’ve already backed up, follow the [nrioTool formatting guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md).
 
-        If you use the original uDisk menu, verify your backups, eject the drive and power off. Hold `Start + Select` while starting the N-Card. Choose `Full Format` if available, or `Quick Format` otherwise. Wait for it to finish before powering off.
+        To format through the original uDisk menu, check your backups, eject the drive and turn off the DS. Hold `Start + Select` while booting the N-Card. Choose `Full Format` if it’s available, or `Quick Format` otherwise. Let it finish before turning off the DS.
 
-    ??? info "Looking for firmware for a clone?"
+    ??? info "Where can I find firmware for a clone?"
 
-        Check the model printed on your cart before choosing a download from the [N-Card archive](https://archive.flashcarts.net/N-Card/) or the [Fire Card archive](https://github.com/m4x10187/fire-card-archive).
+        Check the model printed on the cart, then look it up in the [N-Card archive](https://archive.flashcarts.net/N-Card/) or the [Fire Card archive](https://github.com/m4x10187/fire-card-archive).

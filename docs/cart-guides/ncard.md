@@ -75,11 +75,19 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
         1. Check what nrioTool plans to change. When prompted, hold `L + R` and press `A`. Wait for verification to finish before turning off the console.
         1. Restart nrioTool and run `Check Cart` again. Look for uDisk 1.45. Before installing XuluMenu, boot the N-Card normally and make sure you can browse your files.
 
-    ??? info "Restore missing XMenu files"
+    ??? info "My N-Card won’t boot into XMenu"
 
-        If all you’re missing is `xmenu.dat` or the `DSYSTEM` folder, you can put them back without updating uDisk or formatting the cart.
+        If you see any of these messages when you start the cart, you may be missing some of the original XMenu files.
 
-        In nrioTool, choose `Utility Menu` → `Advanced NAND tools` → `uDisk setup` → `Set up stock XMenu`.
+        > `Error:Open xmenu.dat error!`<br>
+        > `please copy xmenu.dat to card!`<br>
+        > `Could not find [DSYSTEM] folder ...`
+
+        1. Open nrioTool and select `Utility Menu` → `Check Cart`.
+        1. If nrioTool can read the cart and lists `xmenu.dat` or `DSYSTEM` as missing, go to `Utility Menu` → `Advanced NAND tools` → `uDisk setup` → `Set up stock XMenu`.
+        1. Once it finishes, restart your console and boot the N-Card.
+
+        If those files are all you’re missing, you don’t need to format the cart or reinstall uDisk.
 
     ??? info "Set up GodMode9i and restore the original XMenu"
 
@@ -256,7 +264,7 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
 
     ??? warning "When should I format the N-Card?"
 
-        If the cart boots and you can browse your files, you can skip formatting. If all you’re missing is `xmenu.dat` or `DSYSTEM`, see “Restore missing XMenu files” in the nrioTool tab.
+        If the cart boots and you can browse your files, you can skip formatting. If all you’re missing is `xmenu.dat` or `DSYSTEM`, see “My N-Card won’t boot into XMenu” in the nrioTool tab.
 
         If you can’t read the cart and still need files from it, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md). For a new cart or one you’ve already backed up, follow the [nrioTool formatting guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md).
 

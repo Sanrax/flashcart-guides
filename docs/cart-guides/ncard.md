@@ -75,7 +75,7 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
         1. Check what nrioTool plans to change. When prompted, hold `L + R` and press `A`. Wait for verification to finish before turning off the console.
         1. Restart nrioTool and run `Check Cart` again. Look for uDisk 1.45. Before installing XuluMenu, boot the N-Card normally and make sure you can browse your files.
 
-    ??? info "My N-Card won’t boot into XMenu"
+    ??? info "N-Card won’t boot into XMenu"
 
         If you see any of these messages when you start the cart, you may be missing some of the original XMenu files.
 
@@ -88,23 +88,6 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
         1. Once it finishes, restart your console and boot the N-Card.
 
         If those files are all you’re missing, you don’t need to format the cart or reinstall uDisk.
-
-    ??? info "Set up GodMode9i and restore the original XMenu"
-
-        If you already have GodMode9i and your cart opens a ROM list, go straight to `Transferring ROMs` → `GodMode9i`.
-
-        1. On a modded 3DS or 2DS, install GodMode9i through Universal-Updater. On a modded DSi or DSi XL, copy [GodMode9i.dsi](https://github.com/DS-Homebrew/GodMode9i/releases/latest/download/GodMode9i.dsi) to your SD card.
-        1. Create a folder called `NCard` on the SD card. You can put your ROMs and homebrew `.nds` files here too.
-        1. If you need XMenu, download the [N-Card uDisk 1.45 package](https://archive.flashcarts.net/N-Card/N-Card_FW_2.55_v27.zip) and extract it on your computer. Copy `xmenu.dat` and `autorun1.nds` to the `NCard` folder.
-        1. Eject the SD card, put it back in the console and insert the N-Card. Open GodMode9i.
-
-        If your cart already has a working menu, you can skip the rest of this section.
-
-        1. Open `[sd:]` → `NCard`. Highlight `xmenu.dat` and press `L` to mark it. If you’ve seen `Need udisk version 1.45!`, mark `autorun1.nds` as well.
-        1. Press `Y` to copy the marked files, then press `B` twice to get back to the drive list.
-        1. Open `[fat:]` (the N-Card), press `Y` and choose `Copy Files`. Wait for the copy to finish.
-        1. Restart the console and boot the N-Card. If you get `Need udisk version 1.45!` now, copy `autorun1.nds` the same way and boot the cart again.
-        1. If the updater starts, follow its prompts and leave the console on until it finishes. Then reopen GodMode9i, go to `[fat:]` and press `X` on `autorun1.nds` to delete it. Leave `xmenu.dat` on the cart.
 
     Once you’ve checked your cart, head to Transferring ROMs to add files. If you already have ROMs on the cart, you can try XuluMenu or HBMenu Deluxe now.
 
@@ -127,7 +110,8 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
 
         1. Download [xulumenu.zip](https://github.com/ApacheThunder/XuluMenu/releases/latest/download/xulumenu.zip) and extract it on your computer.
         1. Copy `xulumenu.dsi` to the root of your DSi SD card.
-        1. Insert the SD card and N-Card. Open `xulumenu.dsi` from Unlaunch, choose a ROM and press `A`.
+        1. Insert the SD card and N-Card, then open `xulumenu.dsi` with your usual DSi homebrew launcher.
+        1. Choose a ROM and press `A`.
 
     ??? warning "Install XuluMenu on the N-Card"
 
@@ -194,7 +178,14 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
 
     ??? info "GodMode9i — DSi, DSi XL, 3DS or 2DS"
 
-        If you already use GodMode9i, you can copy ROMs straight to the N-Card without installing nrioTool.
+        GodMode9i can copy ROMs directly to the N-Card. You don’t need XMenu or nrioTool for this.
+
+        If you already have GodMode9i, skip to “Copy your ROMs”.
+
+        - On a modded DSi or DSi XL, download [GodMode9i.dsi](https://github.com/DS-Homebrew/GodMode9i/releases/latest/download/GodMode9i.dsi) and copy it to the root of your SD card.
+        - On a modded 3DS or 2DS, install GodMode9i through Universal-Updater.
+
+        **Copy your ROMs**
 
         1. Put your `.nds` files on the console’s SD card.
         1. With the console off, insert the SD card and N-Card. Turn it on and open GodMode9i.
@@ -202,7 +193,7 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
         1. Press `B` until you’re back at the drive list. Open `[fat:]` (the N-Card) and pick a folder for your ROMs.
         1. Press `Y` and choose `Copy Files`. Check that the files are there once the transfer finishes.
 
-        If `[fat:]` is missing, make sure you launched GodMode9i from the SD card or HOME Menu. If it still doesn’t show up, see the GodMode9i setup instructions in the nrioTool tab.
+        If `[fat:]` is missing, make sure you launched GodMode9i from the SD card or HOME Menu. If it still doesn’t show up, update GodMode9i using the steps above.
 
     ??? info "DS or DS Lite — nrioTool with a Slot-2 USB writer"
 
@@ -264,7 +255,7 @@ Already have a working menu and just want to add ROMs? Go to the Transferring RO
 
     ??? warning "When should I format the N-Card?"
 
-        If the cart boots and you can browse your files, you can skip formatting. If all you’re missing is `xmenu.dat` or `DSYSTEM`, see “My N-Card won’t boot into XMenu” in the nrioTool tab.
+        If the cart boots and you can browse your files, you can skip formatting. If all you’re missing is `xmenu.dat` or `DSYSTEM`, see “N-Card won’t boot into XMenu” in the nrioTool tab.
 
         If you can’t read the cart and still need files from it, stop and follow the [recovery guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/recover-a-bricked-cart.md). For a new cart or one you’ve already backed up, follow the [nrioTool formatting guide](https://github.com/ApacheThunder/nrioTool/blob/main/docs/update-and-format.md).
 
